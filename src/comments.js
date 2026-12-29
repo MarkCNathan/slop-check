@@ -117,7 +117,7 @@ const MULTILINE_STRING_EXTENSIONS = new Set([...SHELL_EXTENSIONS, 'fish', ...FSH
 const ESCAPE_OUTSIDE_STRINGS = new Set(['fish', 'cmake']);
 const CHAR_LITERAL = /^'(?:\\[^']+|[^\\'])'/u;
 
-// F# and Nim write `'` in names and numbers too, as in `x'`, `'T` and `10'i32`.
+// F#, Haskell and Nim write `'` in names and numbers too, as in `x'`, `'T` and `10'i32`.
 function isQuoteInName(text, index) {
   return /\w/.test(text[index - 1] || '') || !CHAR_LITERAL.test(text.slice(index, index + 12));
 }
@@ -759,7 +759,7 @@ function findInlineMarker(text, marker, extension, state, code) {
       if (char === "'" && extension === 'rs' && isRustLifetime(text, i)) {
         continue;
       }
-      if (char === "'" && FSHARP_EXTENSIONS.includes(extension) && isQuoteInName(text, i)) {
+      if (char === "'" && (extension === 'hs' || FSHARP_EXTENSIONS.includes(extension)) && isQuoteInName(text, i)) {
         continue;
       }
       if (char === '`' && state?.jsxBacktick) {

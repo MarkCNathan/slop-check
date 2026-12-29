@@ -5,6 +5,10 @@ Changelog](https://keepachangelog.com/en/1.1.0/) format.
 
 ## [Unreleased]
 
+### Fixed
+
+- Haskell comments after names like `foldl'` and promoted constructors like `'Just` are now read.
+
 ## [1.11.0] - 2026-12-29
 
 ### Added

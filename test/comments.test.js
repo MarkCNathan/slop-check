@@ -144,6 +144,17 @@ test('SQL reads block and line comments outside strings and optimizer hints', ()
   }
 });
 
+test('Haskell primes and promoted constructors leave trailing comments visible (#661)', () => {
+  const read = line => getComment(line, 'dash', 'hs');
+  assert.equal(read("total = foldl' (+) 0 xs -- sum"), 'sum');
+  assert.equal(read("x'' = 1 -- value"), 'value');
+  assert.equal(read("type Example = 'Just Int -- promoted"), 'promoted');
+  assert.equal(read(`c = '"' -- quote`), 'quote');
+  assert.equal(read("c = '-' -- dash"), 'dash');
+  assert.equal(read(`text' = "a -- b"`), null);
+  assert.equal(read(`text' = "a -- b" -- outside`), 'outside');
+});
+
 test('Terraform reads #, // and /* */ comments outside strings (#473)', () => {
   const cases = [
     ['# note', 'note'],
